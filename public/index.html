@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acortador de URLs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Snip<strong>URL</strong></span>
+        </div>
+        <p class="tagline">Acorta, comparte y rastrea tus enlaces al instante</p>
+      </header>
+
+      <!-- Main card -->
+      <main class="card">
+        <form id="shorten-form" autocomplete="off" novalidate>
+          <label class="input-label" for="url-input">Pega tu URL larga aquí</label>
+          <div class="input-row">
+            <input
+              id="url-input"
+              type="url"
+              class="url-input"
+              placeholder="https://ejemplo.com/articulo-muy-largo/que-nadie-recuerda"
+              spellcheck="false"
+              required
+            />
+            <button id="shorten-btn" type="submit" class="btn btn-primary">
+              <span class="btn-label">Acortar</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <!-- Inline error -->
+          <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
+        </form>
+
+        <!-- Result panel (hidden by default) -->
+        <div id="result-panel" class="result-panel" hidden>
+          <div class="result-inner">
+            <div class="result-info">
+              <span class="result-badge" id="result-badge">Nuevo</span>
+              <a id="short-link" class="short-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <button id="copy-btn" class="btn btn-copy" type="button" title="Copiar al portapapeles">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-label">Copiar</span>
+            </button>
+          </div>
+          <p class="original-url-preview">
+            <span class="preview-label">Original:</span>
+            <span id="original-preview" class="preview-value"></span>
+          </p>
+        </div>
+      </main>
+
+      <!-- History table -->
+      <section class="history-section" id="history-section" hidden>
+        <h2 class="history-title">Historial de esta sesión</h2>
+        <div class="table-wrapper">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>URL Original</th>
+                <th>Visitas</th>
+                <th>Creado</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Los links se almacenan en memoria &mdash; se pierden al reiniciar el servidor.
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
